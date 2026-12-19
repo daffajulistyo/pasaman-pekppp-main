@@ -102,7 +102,7 @@
                                 <span class="rank-badge {{ $index < 3 ? 'rank-'.($index + 1) : 'rank-other' }}">{{ $index + 1 }}</span>
                             </td>
                             <td class="font-medium">{{ $row->opd?->name ?? '—' }}</td>
-                            <td class="hidden md:table-cell"><x-ui.badge variant="outline" class="badge-kategori">{{ $row->opd?->category ?? '—' }}</x-ui.badge></td>
+                            <td class="hidden md:table-cell"><x-ui.badge variant="outline" class="badge-kategori">{{ $categories[$row->opd?->category] ?? $row->opd?->category ?? '—' }}</x-ui.badge></td>
                             <td class="hidden text-right tabular-nums lg:table-cell">{{ number_format((float) $row->score_f02, 3) }}</td>
                             <td class="hidden text-right tabular-nums lg:table-cell">{{ number_format((float) $row->score_f03, 3) }}</td>
                             <td class="text-right font-bold tabular-nums text-success">{{ number_format((float) $row->final_score_ipp, 3) }}</td>

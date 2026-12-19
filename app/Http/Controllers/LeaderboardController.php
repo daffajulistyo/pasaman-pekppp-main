@@ -23,7 +23,10 @@ class LeaderboardController extends Controller
             $activeCategory = 'all';
         }
 
-        $query = Evaluation::with('opd')->where('year', $selectedYear);
+        $allQuery = Evaluation::with('opd')
+            ->where('year', $selectedYear)
+            ->whereHas('opd', fn ($q) => $q->whereIn('category', $validCategories));
+        $query = clone $allQuery;
 
         if ($activeCategory !== 'all') {
             $query->whereHas('opd', fn ($q) => $q->where('category', $activeCategory));
@@ -36,7 +39,7 @@ class LeaderboardController extends Controller
         $rankings = $query->orderByDesc('final_score_ipp')->get();
 
         // Statistik selalu dihitung dari seluruh unit pada tahun terpilih.
-        $all = Evaluation::with('opd')->where('year', $selectedYear)->get();
+        $all = $allQuery->get();
 
         $categoryStats = [
             'total_units' => $all->count(),

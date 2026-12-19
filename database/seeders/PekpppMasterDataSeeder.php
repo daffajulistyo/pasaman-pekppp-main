@@ -56,29 +56,27 @@ class PekpppMasterDataSeeder extends Seeder
             ['Sekretariat Dewan Perwakilan Rakyat Daerah', 'opd', 'setdprd'],
             ['Dinas Perumahan Rakyat dan Kawasan Pemukiman, Perhubungan dan Lingkungan Hidup', 'opd', 'disperkim'],
             ['Dinas Pemuda Olahraga dan Kebudayaan', 'opd', 'dispora'],
-            // Puskesmas
-            ['Puskesmas Kumpulan', 'puskesmas', 'pkm_kumpulan'],
-            ['Puskesmas Lubuk Sikaping', 'puskesmas', 'pkm_lubuksikaping'],
-            // Rumah Sakit
-            ['Rumah Sakit Umum Daerah Tuanku Imam Bonjol', 'opd', 'rsud_imambonjol'],
-            // Puskesmas
-            ['Puskesmas Bonjol', 'puskesmas', 'pkm_bonjol'],
-            ['Puskesmas Ladang Panjang', 'puskesmas', 'pkm_ladangpanjang'],
-            ['Puskesmas Sundatar', 'puskesmas', 'pkm_sundatar'],
-            ['Puskesmas Simpang Tonang', 'puskesmas', 'pkm_simpangtonang'],
-            ['Puskesmas Koto Rajo', 'puskesmas', 'pkm_kotorajo'],
-            ['Puskesmas Lansap Kadap', 'puskesmas', 'pkm_lansapkadap'],
-            ['Puskesmas Cubadak', 'puskesmas', 'pkm_cubadak'],
-            ['Puskesmas Pintu Padang', 'puskesmas', 'pkm_pintupadang'],
-            ['Puskesmas Pegang Baru', 'puskesmas', 'pkm_pegangbaru'],
-            ['Puskesmas Kuamang', 'puskesmas', 'pkm_kuamang'],
-            ['Puskesmas Tapus', 'puskesmas', 'pkm_tapus'],
-            ['Puskesmas Silayang', 'puskesmas', 'pkm_silayang'],
-            ['Puskesmas Simpang Alahan Mati', 'puskesmas', 'pkm_simpangalahanmati'],
-            ['Puskesmas Rao', 'puskesmas', 'pkm_rao'],
+            // BLUD: Puskesmas dan rumah sakit
+            ['Puskesmas Kumpulan', 'blud', 'pkm_kumpulan'],
+            ['Puskesmas Lubuk Sikaping', 'blud', 'pkm_lubuksikaping'],
+            ['Rumah Sakit Umum Daerah Tuanku Imam Bonjol', 'blud', 'rsud_imambonjol'],
+            ['Puskesmas Bonjol', 'blud', 'pkm_bonjol'],
+            ['Puskesmas Ladang Panjang', 'blud', 'pkm_ladangpanjang'],
+            ['Puskesmas Sundatar', 'blud', 'pkm_sundatar'],
+            ['Puskesmas Simpang Tonang', 'blud', 'pkm_simpangtonang'],
+            ['Puskesmas Koto Rajo', 'blud', 'pkm_kotorajo'],
+            ['Puskesmas Lansap Kadap', 'blud', 'pkm_lansapkadap'],
+            ['Puskesmas Cubadak', 'blud', 'pkm_cubadak'],
+            ['Puskesmas Pintu Padang', 'blud', 'pkm_pintupadang'],
+            ['Puskesmas Pegang Baru', 'blud', 'pkm_pegangbaru'],
+            ['Puskesmas Kuamang', 'blud', 'pkm_kuamang'],
+            ['Puskesmas Tapus', 'blud', 'pkm_tapus'],
+            ['Puskesmas Silayang', 'blud', 'pkm_silayang'],
+            ['Puskesmas Simpang Alahan Mati', 'blud', 'pkm_simpangalahanmati'],
+            ['Puskesmas Rao', 'blud', 'pkm_rao'],
             // Perusahaan Daerah & Rumah Sakit
-            ['Perusahaan Daerah Air Minum', 'opd', 'pdam'],
-            ['Rumah Sakit Umum Daerah Tuanku Rao', 'opd', 'rsud_tuankurao'],
+            ['Perumda Tirta Saiyo', 'blud', 'pdam'],
+            ['Rumah Sakit Umum Daerah Tuanku Rao', 'blud', 'rsud_tuankurao'],
             // Kecamatan
             ['Kecamatan Padang Gelugur', 'kecamatan', 'kec_padangelugur'],
             ['Kecamatan Panti', 'kecamatan', 'kec_panti'],
@@ -100,7 +98,8 @@ class PekpppMasterDataSeeder extends Seeder
                 ['category' => $category, 'is_active' => true],
             );
 
-            User::updateOrCreate(
+            // firstOrCreate: re-seed tidak boleh menimpa password akun unit yang sudah ada.
+            User::firstOrCreate(
                 ['username' => $username],
                 [
                     'name' => 'Operator ' . $name,
@@ -658,21 +657,21 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Apakah sudah dibuat Standar Pelayanan, baik sebagian ataupun seluruh jenis pelayanan?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Daftar jenis pelayanan yang diselenggarakan & SK Dokumen Standar Pelayanan (Upload ke Google Drive lalu masukkan tautannya)',
+                'evidence_hint' => 'Daftar jenis pelayanan yang diselenggarakan',
             ],
             [
                 'indicator_number' => 1,
                 'question_code' => '1.a.1',
                 'question_text' => 'Berapa Jumlah Jenis Pelayanan yang dimiliki oleh Unit Saudara?',
                 'question_type' => 'number',
-                'evidence_hint' => 'Daftar rincian jenis pelayanan',
+                'evidence_hint' => 'Dokumen standar pelayanan yang telah ditetapkan',
             ],
             [
                 'indicator_number' => 1,
                 'question_code' => '1.a.2',
                 'question_text' => 'Berapa Jumlah Jenis Standar Pelayanan yang telah dibuat?',
                 'question_type' => 'number',
-                'evidence_hint' => 'Daftar SK Standar Pelayanan',
+                'evidence_hint' => 'Berita Acara, Foto, Notulen',
             ],
             [
                 'indicator_number' => 1,
@@ -680,7 +679,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Apakah Standar Pelayanan yang disusun telah memenuhi 14 komponen?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Dokumen Standar Pelayanan 14 Komponen',
+                'evidence_hint' => 'Laporan Pelaksanaan Forum Konsultasi Publik',
             ],
             [
                 'indicator_number' => 1,
@@ -688,7 +687,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Apakah dalam proses penyusunan Standar Pelayanan telah melibatkan unsur masyarakat?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Berita Acara, Foto kegiatan FKP, Notulen rapat',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 1,
@@ -696,7 +695,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Apakah Standar Pelayanan telah ditetapkan oleh pimpinan unit/instansi?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Surat Keputusan (SK) Penetapan Standar Pelayanan',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 1,
@@ -704,17 +703,15 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Apakah Standar Pelayanan yang dimiliki dilakukan monev secara berkala?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Laporan Pelaksanaan Monev / Forum Konsultasi Publik',
+                'evidence_hint' => null,
             ],
-
-            // Indikator 2 (6 P/J)
             [
                 'indicator_number' => 2,
                 'question_code' => '2.a',
                 'question_text' => 'Apakah dalam penyusunan SP telah melibatkan unsur masyarakat?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Berita acara, daftar hadir, notulen dan foto FKP',
+                'evidence_hint' => 'Berita acara',
             ],
             [
                 'indicator_number' => 2,
@@ -722,7 +719,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Pelibatan Unsur: Masyarakat Pengguna Layanan',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Daftar hadir perwakilan pengguna layanan',
+                'evidence_hint' => 'Daftar hadir penyusunan SP',
             ],
             [
                 'indicator_number' => 2,
@@ -730,7 +727,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Pelibatan Unsur: Ahli / Praktisi / Akademisi',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Daftar hadir ahli/akademisi',
+                'evidence_hint' => 'Notulen',
             ],
             [
                 'indicator_number' => 2,
@@ -738,7 +735,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Pelibatan Unsur: Instansi Terkait',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Daftar hadir perwakilan instansi terkait',
+                'evidence_hint' => 'Foto Kegiatan',
             ],
             [
                 'indicator_number' => 2,
@@ -746,7 +743,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Pelibatan Unsur: Organisasi Masyarakat Sipil (OMS)',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Daftar hadir perwakilan OMS/LSM/Ormas',
+                'evidence_hint' => 'Laporan Pelaksanaan Forum Konsultasi Publik',
             ],
             [
                 'indicator_number' => 2,
@@ -754,17 +751,15 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Pelibatan Unsur: Media Massa',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Daftar hadir perwakilan wartawan/media',
+                'evidence_hint' => null,
             ],
-
-            // Indikator 3 (8 P/J)
             [
                 'indicator_number' => 3,
                 'question_code' => '3.a',
                 'question_text' => 'Apakah Standar Pelayanan dipublikasikan kepada masyarakat?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Foto atau screenshot publikasi',
+                'evidence_hint' => 'Foto atau screenshot dari berbagai bentuk/media publikasi Standar Pelayanan yang dimiliki',
             ],
             [
                 'indicator_number' => 3,
@@ -772,7 +767,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Apakah SP yang dipublikasikan mencakup seluruh 6 komponen service delivery?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak, hanya sebagian'],
-                'evidence_hint' => 'Tautan foto display komponen persyaratan, biaya, waktu, alur, dll',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 3,
@@ -780,7 +775,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Publikasi Media: Media Cetak / Non Elektronik (brosur, leaflet, papan pengumuman)',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Foto brosur/banner/papan pengumuman',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 3,
@@ -788,7 +783,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Publikasi Media: Media Elektronik (layar TV monitor / E-Kios)',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Foto display TV antrian/informasi',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 3,
@@ -796,7 +791,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Publikasi Media: Media Sosial (Instagram, Facebook, WA, dll)',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Screenshot postingan media sosial resmi',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 3,
@@ -804,7 +799,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Publikasi Media: Website / Subsite Resmi Unit',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Link webpage & screenshot menu standar pelayanan',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 3,
@@ -812,7 +807,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Publikasi Media: Aplikasi Khusus yang Bisa Diunduh',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Tautan aplikasi Playstore/Appstore/APK',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 3,
@@ -820,10 +815,8 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Publikasi Media: SIPP Nasional (SIPPN)',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Screenshot akun unit pada sippn.menpan.go.id',
+                'evidence_hint' => 'Screenshot publikasi di SIPPN',
             ],
-
-            // Indikator 4 (1 P/J)
             [
                 'indicator_number' => 4,
                 'question_code' => '4.a',
@@ -837,10 +830,24 @@ class PekpppMasterDataSeeder extends Seeder
                     'Dilakukan peninjauan ulang 1 tahun atau lebih cepat terhadap sebagian jenis layanan',
                     'Dilakukan peninjauan ulang 1 tahun atau lebih cepat terhadap seluruh jenis layanan',
                 ],
-                'evidence_hint' => 'BA FKP peninjauan SP, laporan rencana aksi & foto kegiatan',
+                'evidence_hint' => 'BA FKP peninjauan SP',
             ],
-
-            // Indikator 5 (4 P/J)
+            [
+                'indicator_number' => 4,
+                'question_code' => '4.b',
+                'question_text' => 'Apakah laporan peninjauan ulang SP memuat Berita Acara, Rencana Aksi, dan pelaksanaannya?',
+                'question_type' => 'radio',
+                'options' => ['Ya', 'Tidak'],
+                'evidence_hint' => 'Laporan yang berisi: Berita Acara Peninjauan Ulang SP, Rencana Aksi, dan pelaksanaan dari Rencana Aksi',
+            ],
+            [
+                'indicator_number' => 4,
+                'question_code' => '4.c',
+                'question_text' => 'Apakah tersedia foto kegiatan peninjauan ulang Standar Pelayanan?',
+                'question_type' => 'radio',
+                'options' => ['Ya', 'Tidak'],
+                'evidence_hint' => 'Foto Kegiatan',
+            ],
             [
                 'indicator_number' => 5,
                 'question_code' => '5.a',
@@ -855,7 +862,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Apakah isi maklumat pelayanan sesuai dengan peraturan perundangan yang berlaku?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Foto redaksi isi maklumat (janji pelayanan & kompensasi/sanksi)',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 5,
@@ -863,7 +870,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Apakah Maklumat Pelayanan dipublikasikan pada media Non Elektronik?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Foto banner/papan maklumat di ruang pelayanan',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 5,
@@ -871,31 +878,29 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Apakah Maklumat Pelayanan dipublikasikan pada media Elektronik/Website?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Screenshot maklumat di website/media sosial',
+                'evidence_hint' => 'Foto atau screenshot dari berbagai bentuk Publikasi Maklumat Pelayanan yang dimiliki',
             ],
-
-            // Indikator 6 (6 P/J)
             [
                 'indicator_number' => 6,
                 'question_code' => '6.a',
                 'question_text' => 'Apakah Unit Lokus telah melaksanakan Survei Kepuasan Masyarakat (SKM)?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Laporan hasil SKM & instrumen SKM',
+                'evidence_hint' => 'Dokumen atau Foto pelaksanaan SKM dan media yang digunakan (misalnya alat bantu SKM elektronik dan/atau kuesioner manual)',
             ],
             [
                 'indicator_number' => 6,
                 'question_code' => '6.b',
                 'question_text' => 'Berapa kali dalam satu tahun dilaksanakan SKM?',
                 'question_type' => 'number',
-                'evidence_hint' => 'Bukti periode pelaksanaan SKM (triwulanan/semesteran/tahunan)',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 6,
                 'question_code' => '6.c',
                 'question_text' => 'Berapa nilai rata-rata SKM periode terakhir (Nilai Konversi 100)?',
                 'question_type' => 'text',
-                'evidence_hint' => 'Sertifikat/Piagam/Laporan nilai IKM konversi',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 6,
@@ -903,7 +908,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Apakah pelaksanaan SKM sesuai dengan PermenPANRB No 14 Tahun 2017?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Metodologi dan formulir kuesioner 9 unsur SKM',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 6,
@@ -911,7 +916,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Apakah hasil SKM dipublikasikan secara terbuka kepada masyarakat?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Foto display hasil SKM di dinding/medsos',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 6,
@@ -919,34 +924,30 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Apakah hasil rekomendasi SKM dilakukan tindak lanjut perbaikan?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Laporan tindak lanjut rekomendasi SKM',
+                'evidence_hint' => 'Laporan hasil pelaksanaan SKM',
             ],
-
-            // Indikator 7 (1 P/J)
             [
                 'indicator_number' => 7,
                 'question_code' => '7.a',
                 'question_text' => 'Sebutkan media yang digunakan untuk mempublikasikan hasil SKM (centang semua yang ada):',
                 'question_type' => 'checkbox',
                 'options' => ['Media Cetak / Papan Pengumuman', 'Media Elektronik (TV Display)', 'Media Sosial Resmi', 'Website / Subsite', 'Aplikasi Mobile'],
-                'evidence_hint' => 'Foto dokumentasi seluruh media publikasi hasil SKM',
+                'evidence_hint' => 'Foto atau screenshot dari berbagai bentuk publikasi hasil SKM yang dimiliki',
             ],
-
-            // Indikator 8 (3 P/J)
             [
                 'indicator_number' => 8,
                 'question_code' => '8.a',
                 'question_text' => 'Apakah sudah dibuat rencana tindak lanjut dari SKM yang telah dilaksanakan?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Dokumen rencana tindak lanjut SKM',
+                'evidence_hint' => 'Laporan SKM yang memuat rencana tindak lanjut',
             ],
             [
                 'indicator_number' => 8,
                 'question_code' => '8.b',
                 'question_text' => 'Berapa persen (%) rencana tindak lanjut yang terealisasi dalam 1 tahun terakhir?',
                 'question_type' => 'number',
-                'evidence_hint' => 'Laporan realisasi tindak lanjut SKM',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 8,
@@ -954,17 +955,15 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Apakah dibuat dokumen laporan formal pelaksanaan tindak lanjut SKM?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Buku laporan tindak lanjut perbaikan layanan',
+                'evidence_hint' => 'Laporan tindak lanjut',
             ],
-
-            // Indikator 9 (2 P/J)
             [
                 'indicator_number' => 9,
                 'question_code' => '9.a',
                 'question_text' => 'Apakah rekomendasi hasil SKM ditindaklanjuti secara terjadwal?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Matriks jadwal rencana aksi SKM',
+                'evidence_hint' => 'Laporan SKM yang memuat rencana tindak lanjut',
             ],
             [
                 'indicator_number' => 9,
@@ -979,18 +978,15 @@ class PekpppMasterDataSeeder extends Seeder
                     '1 tahun setelah laporan SKM terbit',
                     'Tidak ditindaklanjuti',
                 ],
-                'evidence_hint' => 'Tanggal laporan SKM vs tanggal berita acara implementasi saran perbaikan',
+                'evidence_hint' => 'Laporan tindak lanjut',
             ],
-
-            // === ASPEK 2: PROFESIONALISME SDM (9 P/J) ===
-            // Indikator 10 (2 P/J)
             [
                 'indicator_number' => 10,
                 'question_code' => '10.a',
                 'question_text' => 'Apakah tersedia waktu pelayanan yang memudahkan pengguna layanan?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'SK Jam Pelayanan / Foto maklumat jam buka',
+                'evidence_hint' => 'Surat perintah lembur (nota dinas/memo/dll)',
             ],
             [
                 'indicator_number' => 10,
@@ -1005,17 +1001,23 @@ class PekpppMasterDataSeeder extends Seeder
                     'Penambahan waktu layanan di luar hari kerja secara rutin',
                     'Layanan 24 Jam (inti pendaftaran/layanan)',
                 ],
-                'evidence_hint' => 'SK Shift / Jadwal piket istirahat / Surat Perintah Lembur',
+                'evidence_hint' => 'Surat Tugas pemberian pelayanan pada hari libur',
             ],
-
-            // Indikator 11 (2 P/J)
+            [
+                'indicator_number' => 10,
+                'question_code' => '10.c',
+                'question_text' => 'Apakah tersedia foto kegiatan sebagai bukti pelaksanaan penyesuaian waktu pelayanan?',
+                'question_type' => 'radio',
+                'options' => ['Ya', 'Tidak'],
+                'evidence_hint' => 'Foto kegiatan',
+            ],
             [
                 'indicator_number' => 11,
                 'question_code' => '11.a',
                 'question_text' => 'Apakah sudah tersedia Aturan Perilaku dan Kode Etik Pelaksana Pelayanan?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Dokumen regulasi/SK Kode Etik dan Kode Perilaku',
+                'evidence_hint' => 'Dokumen kode etik dan kode perilaku',
             ],
             [
                 'indicator_number' => 11,
@@ -1023,17 +1025,15 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Ruang lingkup Aturan Perilaku dan Kode Etik meliputi unsur apa saja:',
                 'question_type' => 'checkbox',
                 'options' => ['Nilai dasar hak dan kewajiban', 'Larangan KKN', 'Larangan diskriminasi', 'Sanksi pelanggaran', 'Penghargaan bagi yang patuh'],
-                'evidence_hint' => 'Salinan pasal-pasal kode etik pada regulasi',
+                'evidence_hint' => null,
             ],
-
-            // Indikator 12 (2 P/J)
             [
                 'indicator_number' => 12,
                 'question_code' => '12.a',
                 'question_text' => 'Apakah tersedia mekanisme yang dibangun Unit Kerja untuk menjaga dan meningkatkan motivasi kerja?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Dokumentasi kegiatan motivasi kerja',
+                'evidence_hint' => 'Dokumentasi/foto pelaksanaan program/kegiatan',
             ],
             [
                 'indicator_number' => 12,
@@ -1048,17 +1048,39 @@ class PekpppMasterDataSeeder extends Seeder
                     'Program team building / capacity building / gathering',
                     'Mekanisme insentif/penunjang lainnya',
                 ],
-                'evidence_hint' => 'Sertifikat diklat, foto capacity building, SK beasiswa/konseling',
+                'evidence_hint' => 'Peraturan',
             ],
-
-            // Indikator 13 (2 P/J)
+            [
+                'indicator_number' => 12,
+                'question_code' => '12.c',
+                'question_text' => 'Apakah bukti dukung pelaksanaan mekanisme motivasi kerja tersedia dalam bentuk video?',
+                'question_type' => 'radio',
+                'options' => ['Ya', 'Tidak'],
+                'evidence_hint' => 'Video',
+            ],
+            [
+                'indicator_number' => 12,
+                'question_code' => '12.d',
+                'question_text' => 'Apakah tersedia informasi lain yang relevan sebagai bukti dukung motivasi kerja?',
+                'question_type' => 'radio',
+                'options' => ['Ya', 'Tidak'],
+                'evidence_hint' => 'Informasi lainnya yang relevan',
+            ],
+            [
+                'indicator_number' => 12,
+                'question_code' => '12.e',
+                'question_text' => 'Apakah bukti dukung motivasi kerja di atas diterbitkan dalam jangka waktu 1 tahun terakhir?',
+                'question_type' => 'radio',
+                'options' => ['Ya', 'Tidak'],
+                'evidence_hint' => 'Bukti dukung yang disampaikan paling tidak dalam jangka waktu 1 tahun terakhir',
+            ],
             [
                 'indicator_number' => 13,
                 'question_code' => '13.a',
                 'question_text' => 'Apakah terdapat kriteria pemberian penghargaan bagi petugas pelaksana layanan yang berprestasi?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'SK Penetapan kriteria Employee of the Month / Reward',
+                'evidence_hint' => 'SK yang mengatur mengenai pemberian penghargaan',
             ],
             [
                 'indicator_number' => 13,
@@ -1066,10 +1088,8 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Unsur kriteria penilaian penghargaan yang digunakan:',
                 'question_type' => 'checkbox',
                 'options' => ['Kehadiran/Disiplin', 'Kinerja (capaian tugas)', 'Kerja sama tim', 'Inovatif / Kreatif', 'Penampilan / Atribut rapi', 'Tidak pernah menerima komplain personal'],
-                'evidence_hint' => 'Formulir penilaian prestasi kerja pegawai layanan',
+                'evidence_hint' => null,
             ],
-
-            // Indikator 14 (1 P/J)
             [
                 'indicator_number' => 14,
                 'question_code' => '14.a',
@@ -1082,18 +1102,15 @@ class PekpppMasterDataSeeder extends Seeder
                     'Menerapkan aturan 5S (Senyum, Salam, Sapa, Sopan, Santun)',
                     'Memiliki slogan / motto / maskot budaya layanan',
                 ],
-                'evidence_hint' => 'Foto petugas berseragam, name tag, PIN, dan spanduk 5S',
+                'evidence_hint' => 'Foto bukti dukung (pegawai menerapkan budaya pelayanan)',
             ],
-
-            // === ASPEK 3: SARANA DAN PRASARANA (9 P/J) ===
-            // Indikator 15 (2 P/J)
             [
                 'indicator_number' => 15,
                 'question_code' => '15.a',
                 'question_text' => 'Apakah tersedia tempat parkir kendaraan bermotor bagi pengguna layanan?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Foto area parkir',
+                'evidence_hint' => 'Foto tempat parkir dan seluruh fasilitas parkir yang ada',
             ],
             [
                 'indicator_number' => 15,
@@ -1108,17 +1125,15 @@ class PekpppMasterDataSeeder extends Seeder
                     'Tempat penitipan jaket / helm',
                     'Pelindung (kanopi / atap parkir)',
                 ],
-                'evidence_hint' => 'Foto seluruh fasilitas parkir (marka, pos jaga, karcis, cctv, kanopi)',
+                'evidence_hint' => null,
             ],
-
-            // Indikator 16 (2 P/J)
             [
                 'indicator_number' => 16,
                 'question_code' => '16.a',
                 'question_text' => 'Ketersediaan fasilitas WAJIB di ruang tunggu (harus terpenuhi kursi dan pendingin/sirkulasi):',
                 'question_type' => 'checkbox',
                 'options' => ['Kursi tunggu yang memadai', 'Pendingin ruangan (AC) / Kipas angin / sirkulasi udara baik'],
-                'evidence_hint' => 'Foto ruang tunggu dengan kursi dan AC/kipas',
+                'evidence_hint' => 'Foto/Video fasilitas ruang tunggu/data dukung',
             ],
             [
                 'indicator_number' => 16,
@@ -1133,17 +1148,15 @@ class PekpppMasterDataSeeder extends Seeder
                     'Hotspot / WiFi gratis untuk pengunjung',
                     'Air minum (dispenser / kemasan gratis)',
                 ],
-                'evidence_hint' => 'Foto fasilitas pelengkap ruang tunggu',
+                'evidence_hint' => null,
             ],
-
-            // Indikator 17 (2 P/J)
             [
                 'indicator_number' => 17,
                 'question_code' => '17.a',
                 'question_text' => 'Apakah tersedia sarana toilet khusus bagi pengguna layanan?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Foto toilet layanan',
+                'evidence_hint' => 'Foto/video toilet pengguna layanan dan seluruh fasilitas yang ada',
             ],
             [
                 'indicator_number' => 17,
@@ -1157,10 +1170,8 @@ class PekpppMasterDataSeeder extends Seeder
                     'Ketersediaan air bersih melimpah',
                     'Checklist / kartu kontrol monev kebersihan toilet',
                 ],
-                'evidence_hint' => 'Foto wastafel, sabun, kran air, dan kartu kontrol kebersihan harian',
+                'evidence_hint' => null,
             ],
-
-            // Indikator 18 (1 P/J)
             [
                 'indicator_number' => 18,
                 'question_code' => '18.a',
@@ -1182,10 +1193,8 @@ class PekpppMasterDataSeeder extends Seeder
                     'Ruang laktasi / menyusui tertutup dan bersih',
                     'Petugas pemandu khusus / menguasai bahasa isyarat',
                 ],
-                'evidence_hint' => 'Foto masing-masing sarana kelompok rentan yang ada',
+                'evidence_hint' => 'Foto sarana prasarana kelompok rentan/data dukung',
             ],
-
-            // Indikator 19 (1 P/J)
             [
                 'indicator_number' => 19,
                 'question_code' => '19.a',
@@ -1202,10 +1211,8 @@ class PekpppMasterDataSeeder extends Seeder
                     'Tempat sampah terpilah (organik, anorganik, B3)',
                     'CCTV pengawas keamanan aktif',
                 ],
-                'evidence_hint' => 'Foto sarana penunjang: APAR, P3K, musholla, jalur evakuasi, cctv',
+                'evidence_hint' => 'Foto/Video sarpras penunjang/data dukung',
             ],
-
-            // Indikator 20 (1 P/J)
             [
                 'indicator_number' => 20,
                 'question_code' => '20.a',
@@ -1218,18 +1225,15 @@ class PekpppMasterDataSeeder extends Seeder
                     'Bahan cetak informasi (brosur / leaflet ringkas)',
                     'Buku register tamu / buku tamu digital',
                 ],
-                'evidence_hint' => 'Foto meja Front Office beserta petugas, register, brosur',
+                'evidence_hint' => 'Foto/Video front office bagian layanan informasi',
             ],
-
-            // === ASPEK 4: SISTEM INFORMASI PELAYANAN PUBLIK (17 P/J) ===
-            // Indikator 21 (6 P/J)
             [
                 'indicator_number' => 21,
                 'question_code' => '21.a',
                 'question_text' => 'Apakah tersedia Sistem Informasi Pelayanan Publik (SIPP)?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Tautan bukti implementasi SIPP',
+                'evidence_hint' => 'Akun pengguna pada SIPPN',
             ],
             [
                 'indicator_number' => 21,
@@ -1237,7 +1241,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Format SIPP yang tersedia di unit Saudara:',
                 'question_type' => 'checkbox',
                 'options' => ['SIPP secara Elektronik', 'SIPP secara Non-Elektronik'],
-                'evidence_hint' => 'Foto/tangkapan layar sistem informasi',
+                'evidence_hint' => 'Screenshot tampilan akun unit layanan pada SIPPN yang menampilkan jumlah layanan yang telah diinput pada SIPPN',
             ],
             [
                 'indicator_number' => 21,
@@ -1245,7 +1249,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'SIPP Non-Elektronik tersedia dalam bentuk:',
                 'question_type' => 'checkbox',
                 'options' => ['Pusat informasi tatap muka (lisan)', 'Papan pengumuman/bagan', 'Media cetak/katalog'],
-                'evidence_hint' => 'Foto papan info dan media cetak',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 21,
@@ -1253,7 +1257,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'SIPP Elektronik tersedia dalam bentuk:',
                 'question_type' => 'checkbox',
                 'options' => ['Intranet / offline lokal', 'Website publik daring (online)'],
-                'evidence_hint' => 'Screenshot url website / e-kiosk',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 21,
@@ -1261,24 +1265,22 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Apakah unit telah memiliki akun dan menginput data di SIPPN Nasional (sippn.menpan.go.id)?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Screenshot profil instansi di SIPPN',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 21,
                 'question_code' => '21.f',
                 'question_text' => 'Berapa jumlah layanan yang sudah dipublikasikan di SIPPN Nasional?',
                 'question_type' => 'number',
-                'evidence_hint' => 'Screenshot halaman daftar layanan di SIPPN',
+                'evidence_hint' => null,
             ],
-
-            // Indikator 22 (5 P/J)
             [
                 'indicator_number' => 22,
                 'question_code' => '22.a',
                 'question_text' => 'Unsur pendukung SIPP: Ketersediaan data standar pelayanan digital',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Screenshot database SP digital',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 22,
@@ -1286,7 +1288,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Unsur pendukung SIPP: Integrasi tautan/kanal SP4N-LAPOR!',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Screenshot widget LAPOR di web',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 22,
@@ -1294,7 +1296,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Unsur pendukung SIPP: Modul e-SKM (Survei Kepuasan Online)',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Screenshot halaman e-SKM',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 22,
@@ -1302,7 +1304,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Unsur pendukung SIPP: Penilaian kinerja petugas layanan daring',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Screenshot rating kepuasan petugas',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 22,
@@ -1310,17 +1312,15 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Unsur pendukung SIPP: Pengelolaan keuangan / FAQ / antrian terintegrasi',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Screenshot dashboard antrian/pembayaran',
+                'evidence_hint' => null,
             ],
-
-            // Indikator 23 (4 P/J)
             [
                 'indicator_number' => 23,
                 'question_code' => '23.a',
                 'question_text' => 'Apakah website/aplikasi SIPP mudah dioperasikan dan responsif diakses perangkat mobile?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Screenshot tampilan mobile',
+                'evidence_hint' => 'Screenshot tampilan dari SIPP Elektronik berbasis Website yang dimiliki',
             ],
             [
                 'indicator_number' => 23,
@@ -1328,7 +1328,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Apakah SIPP Elektronik menggunakan domain resmi pemerintah (*.pasamankab.go.id / *.go.id)?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Tautan URL domain resmi pemerintah',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 23,
@@ -1336,7 +1336,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Apakah susunan menu dan navigasi informasi mudah dipahami oleh masyarakat umum?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Screenshot tata letak menu website',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 23,
@@ -1344,17 +1344,15 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Apakah backend SIPP dikelola secara mandiri oleh tim administrator unit lokus?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Screenshot dasbor admin web pengelola',
+                'evidence_hint' => 'Screenshot tampilan back-end dari kanal digital yang dikelola langsung oleh unit pelayanan',
             ],
-
-            // Indikator 24 (2 P/J)
             [
                 'indicator_number' => 24,
                 'question_code' => '24.a',
                 'question_text' => 'Apakah terdapat agenda pemutakhiran berkala atas data dan informasi pelayanan di kanal digital?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Log riwayat update postingan',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 24,
@@ -1362,18 +1360,15 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Berapa frekuensi jangka waktu pemutakhiran informasi pelayanan publik dilakukan?',
                 'question_type' => 'radio',
                 'options' => ['Setiap Hari (Harian)', 'Mingguan', 'Bulanan', 'Per Enam Bulan (Semesteran)', 'Tahunan'],
-                'evidence_hint' => 'Tangkapan layar 5 update artikel/informasi berurutan dengan tanggal jelas',
+                'evidence_hint' => null,
             ],
-
-            // === ASPEK 5: KONSULTASI DAN PENGADUAN (14 P/J) ===
-            // Indikator 25 (2 P/J)
             [
                 'indicator_number' => 25,
                 'question_code' => '25.a',
                 'question_text' => 'Apakah tersedia sarana konsultasi dan pengaduan langsung tatap muka?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Foto loket/ruang konsultasi pengaduan',
+                'evidence_hint' => 'Foto sarana/ media konsultasi dan pengaduan yang tersedia',
             ],
             [
                 'indicator_number' => 25,
@@ -1388,17 +1383,15 @@ class PekpppMasterDataSeeder extends Seeder
                     'Buku register konsultasi dan pengaduan',
                     'Publikasi alur mekanisme pengaduan (spanduk/poster/leaflet)',
                 ],
-                'evidence_hint' => 'SK Petugas khusus pengaduan dan foto sarana ruang pengaduan',
+                'evidence_hint' => 'SK Petugas Khusus',
             ],
-
-            // Indikator 26 (3 P/J)
             [
                 'indicator_number' => 26,
                 'question_code' => '26.a',
                 'question_text' => 'Karakteristik media tatap muka pengaduan:',
                 'question_type' => 'radio',
                 'options' => ['Terpisah khusus dari Front Office', 'Menyatu dengan Front Office', 'Tidak ada ruangan tatap muka'],
-                'evidence_hint' => 'Foto tata letak meja pengaduan vs front office',
+                'evidence_hint' => 'Foto sarana/ media konsultasi dan pengaduan yang tersedia',
             ],
             [
                 'indicator_number' => 26,
@@ -1406,7 +1399,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Media daring (online) pengaduan yang aktif disediakan unit:',
                 'question_type' => 'checkbox',
                 'options' => ['Email khusus aduan', 'SMS / Telepon Hotline / WhatsApp Aduan', 'Media Sosial (IG, FB, Twitter)', 'Website Formulir Pengaduan Unit'],
-                'evidence_hint' => 'Screenshot akun WA / Sosmed / Form web pengaduan',
+                'evidence_hint' => 'Data SP4N-LAPOR!',
             ],
             [
                 'indicator_number' => 26,
@@ -1414,17 +1407,15 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Apakah unit terhubung sebagai pejabat penghubung di aplikasi SP4N-LAPOR!?',
                 'question_type' => 'radio',
                 'options' => ['Ya, aktif terhubung', 'Tidak'],
-                'evidence_hint' => 'SK Pejabat Penghubung SP4N LAPOR & screenshot dashboard admin lapor.go.id',
+                'evidence_hint' => 'Surat Keputusan',
             ],
-
-            // Indikator 27 (5 P/J)
             [
                 'indicator_number' => 27,
                 'question_code' => '27.a',
                 'question_text' => 'Apakah seluruh pengaduan dan konsultasi yang masuk diarsipkan secara tertib?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Buku register / arsip pengaduan',
+                'evidence_hint' => 'Dokumentasi kegiatan konsultasi dan pengaduan',
             ],
             [
                 'indicator_number' => 27,
@@ -1432,7 +1423,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Apakah hasil pengaduan dituangkan dalam laporan rekapitulasi periodik?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Dokumen laporan berkala pengaduan',
+                'evidence_hint' => 'Screenshot dokumentasi pada website, aplikasi mobil dan SP4N-LAPOR!',
             ],
             [
                 'indicator_number' => 27,
@@ -1440,7 +1431,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Apakah dilakukan rapat monev atas laporan konsultasi dan pengaduan?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Notulen rapat monev pengaduan',
+                'evidence_hint' => 'Laporan berkala',
             ],
             [
                 'indicator_number' => 27,
@@ -1448,7 +1439,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Apakah rekomendasi pengaduan ditindaklanjuti secara nyata di lapangan?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Foto bukti kondisi sebelum vs sesudah tindak lanjut',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 27,
@@ -1456,55 +1447,50 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Apakah laporan tindak lanjut pengaduan dipublikasikan kepada publik (infografis/pie chart)?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Tangkapan layar postingan infografis tindak lanjut aduan',
+                'evidence_hint' => null,
             ],
-
-            // Indikator 28 (4 P/J)
             [
                 'indicator_number' => 28,
                 'question_code' => '28.a',
                 'question_text' => 'Berapa total jumlah pengaduan/konsultasi yang masuk dalam 1 tahun terakhir?',
                 'question_type' => 'number',
-                'evidence_hint' => 'Rekapitulasi total aduan',
+                'evidence_hint' => 'Dokumentasi konsultasi dan pengaduan serta tindak lanjutnya',
             ],
             [
                 'indicator_number' => 28,
                 'question_code' => '28.b',
                 'question_text' => 'Berapa jumlah pengaduan yang berhasil diselesaikan/tuntas?',
                 'question_type' => 'number',
-                'evidence_hint' => 'Daftar aduan selesai',
+                'evidence_hint' => 'Screenshot tampilan pada SP4N-LAPOR! yang menunjukkan jumlah konsultasi dan pengaduan yang masuk dan yang telah ditindaklanjuti',
             ],
             [
                 'indicator_number' => 28,
                 'question_code' => '28.c',
                 'question_text' => 'Berapa jumlah aduan yang masuk melalui aplikasi SP4N-LAPOR!?',
                 'question_type' => 'number',
-                'evidence_hint' => 'Screenshot statistik SP4N-LAPOR',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 28,
                 'question_code' => '28.d',
                 'question_text' => 'Berapa jumlah aduan di SP4N-LAPOR! yang telah ditindaklanjuti hingga tuntas?',
                 'question_type' => 'number',
-                'evidence_hint' => 'Screenshot laporan tuntas di SP4N-LAPOR',
+                'evidence_hint' => null,
             ],
-
-            // === ASPEK 6: INOVASI PELAYANAN PUBLIK (8 P/J) ===
-            // Indikator 29 (4 P/J)
             [
                 'indicator_number' => 29,
                 'question_code' => '29.a',
                 'question_text' => 'Apakah terdapat inovasi pelayanan publik yang dikembangkan oleh unit?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Proposal inovasi / Blueprint rancang bangun',
+                'evidence_hint' => 'Proposal Inovasi Pelayanan Publik / Dokumen studi tiru/progres rancang bangun (blueprint) inovasi',
             ],
             [
                 'indicator_number' => 29,
                 'question_code' => '29.b',
                 'question_text' => 'Tuliskan nama dan deskripsi ringkas inovasi pelayanan publik unit Anda:',
                 'question_type' => 'text',
-                'evidence_hint' => 'Ringkasan narasi inovasi',
+                'evidence_hint' => 'Dokumen / laporan uji coba inovasi',
             ],
             [
                 'indicator_number' => 29,
@@ -1517,7 +1503,7 @@ class PekpppMasterDataSeeder extends Seeder
                     'Sudah diuji coba dan mendapatkan masukan dari masyarakat',
                     'Sudah diimplementasikan penuh',
                 ],
-                'evidence_hint' => 'Laporan uji coba atau dokumentasi operasional',
+                'evidence_hint' => 'Dokumen BA FKP / hasil SKM / LAPOR / pengaduan Masyarakat terkait inovasi',
             ],
             [
                 'indicator_number' => 29,
@@ -1525,17 +1511,23 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Apakah inovasi telah memiliki dokumen penetapan resmi (SK Pimpinan/Keputusan Bupati)?',
                 'question_type' => 'radio',
                 'options' => ['Sudah ada dokumen penetapan resmi', 'Belum ada dokumen penetapan'],
-                'evidence_hint' => 'SK Penetapan Inovasi Pelayanan Publik',
+                'evidence_hint' => 'Dokumentasi pelaksanaan Inovasi (foto, video, publikasi, dll)',
             ],
-
-            // Indikator 30 (4 P/J)
+            [
+                'indicator_number' => 29,
+                'question_code' => '29.e',
+                'question_text' => 'Apakah inovasi didukung regulasi penetapan dan pelaksanaan inovasi?',
+                'question_type' => 'radio',
+                'options' => ['Ya', 'Tidak'],
+                'evidence_hint' => 'Regulasi penetapan dan pelaksanaan inovasi',
+            ],
             [
                 'indicator_number' => 30,
                 'question_code' => '30.a',
                 'question_text' => 'Apakah tersedia sumber daya yang mendukung keberlanjutan inovasi pelayanan publik?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Tautan dokumen pendukung keberlanjutan inovasi',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 30,
@@ -1543,7 +1535,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Dukungan Regulasi: Terdapat regulasi penetapan dan petunjuk teknis pelaksanaan inovasi',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Salinan Peraturan/SOP/Petunjuk Teknis Inovasi',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 30,
@@ -1551,7 +1543,7 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Dukungan Anggaran: Terdapat alokasi anggaran operasional/pemeliharaan pelaksanaan inovasi',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Salinan DPA / RKA pendukung inovasi',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 30,
@@ -1559,17 +1551,15 @@ class PekpppMasterDataSeeder extends Seeder
                 'question_text' => 'Dukungan SDM & Kemitraan: Terdapat tim pengelola khusus dan kerja sama lintas stakeholder',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'SK Tim Pelaksana Inovasi dan MoU kerja sama',
+                'evidence_hint' => null,
             ],
-
-            // === PERTANYAAN TAMBAHAN (2 P/J) ===
             [
                 'indicator_number' => 31,
                 'question_code' => 'tambahan.1',
                 'question_text' => 'Apakah terdapat sistem antrian pelayanan di unit lokus?',
                 'question_type' => 'radio',
                 'options' => ['Ya', 'Tidak'],
-                'evidence_hint' => 'Foto loket dan mesin/mesin antrian',
+                'evidence_hint' => null,
             ],
             [
                 'indicator_number' => 31,
@@ -1584,10 +1574,12 @@ class PekpppMasterDataSeeder extends Seeder
                     'Sistem cetak nomor antrian (kertas/tiket)',
                     'Monitor layar display antrian di ruang tunggu',
                 ],
-                'evidence_hint' => 'Foto sound antrian, tiket antrian, display TV, dan screenshot pendaftaran online',
+                'evidence_hint' => null,
             ],
         ];
 
+        // Bukti dukung yang sudah dipindah ke butir lain / dihapus tidak boleh
+        // tertinggal di baris lama, jadi hint yang tidak didefinisikan di-null-kan.
         foreach ($questions as $idx => $q) {
             $indicatorId = $map[$q['indicator_number']] ?? null;
             if (!$indicatorId) continue;
@@ -1602,10 +1594,15 @@ class PekpppMasterDataSeeder extends Seeder
                     'question_type' => $q['question_type'],
                     'options' => $q['options'] ?? null,
                     'help_text' => null,
-                    'evidence_hint' => $q['evidence_hint'] ?? 'Tautan Link Google Drive Dokumen Bukti Dukung',
+                    'evidence_hint' => $q['evidence_hint'] ?? null,
                     'order' => $idx + 1,
                 ]
             );
         }
+
+        // Bersihkan hint pada butir yang sudah tidak ada di daftar pertanyaan di atas.
+        F01Question::whereIn('indicator_id', array_values($map))
+            ->whereNotIn('question_code', array_column($questions, 'question_code'))
+            ->update(['evidence_hint' => null]);
     }
 }

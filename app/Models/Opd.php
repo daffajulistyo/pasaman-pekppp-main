@@ -18,10 +18,9 @@ class Opd extends Model
     public static function categories(): array
     {
         return [
-            'opd' => 'Organisasi Perangkat Daerah (OPD)',
-            'puskesmas' => 'Puskesmas',
+            'opd' => 'OPD',
             'kecamatan' => 'Kecamatan',
-            'nagari' => 'Nagari',
+            'blud' => 'BLUD',
         ];
     }
 

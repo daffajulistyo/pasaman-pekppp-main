@@ -38,8 +38,16 @@ class EvaluationScoringTest extends TestCase
         $hint = $indicator->evidenceHint();
 
         $this->assertNotNull($hint);
-        $this->assertStringContainsString('Surat Keputusan (SK) Penetapan Standar Pelayanan', $hint);
-        $this->assertSame($indicator->f01Questions()->count() - 1, substr_count($hint, ';'));
+        $this->assertStringContainsString('Daftar jenis pelayanan yang diselenggarakan', $hint);
+        $this->assertSame(
+            [
+                'Daftar jenis pelayanan yang diselenggarakan',
+                'Dokumen standar pelayanan yang telah ditetapkan',
+                'Berita Acara, Foto, Notulen',
+                'Laporan Pelaksanaan Forum Konsultasi Publik',
+            ],
+            $indicator->evidenceHints()
+        );
     }
 
     public function test_recalculate_hanya_menghitung_aspek_yang_punya_nilai(): void
